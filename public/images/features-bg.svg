@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <!-- Fine grid -->
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#18181b" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <!-- Grid fades out towards the edges -->
+    <radialGradient id="fade" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="gridMask">
+      <rect width="1600" height="1000" fill="url(#fade)"/>
+    </mask>
+    <!-- Soft brand-colour glows (#EB6324) -->
+    <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#EB6324" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#EB6324" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F59E0B" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#f6f6f7"/>
+  <rect width="1600" height="1000" fill="url(#grid)" mask="url(#gridMask)"/>
+  <ellipse cx="220" cy="140" rx="560" ry="380" fill="url(#glowA)"/>
+  <ellipse cx="1420" cy="880" rx="620" ry="420" fill="url(#glowA)"/>
+  <ellipse cx="1300" cy="120" rx="420" ry="300" fill="url(#glowB)"/>
+</svg>

@@ -1,0 +1,24 @@
+# Bill-Track
+
+> Bill-Track is online billing and GST bill software for India. Create GST invoices, track bills and monitor payments from one dashboard.
+
+Bill-Track helps users:
+
+- Create and send GST-ready invoices
+- Track unpaid, paid and overdue bills
+- See payment reports and cash-flow summaries
+
+## Main pages
+
+- [Home](https://www.billtrack.co.in/): Product overview and features
+- [Pricing](https://www.billtrack.co.in/pricing): Plans and pricing
+- [Features](https://www.billtrack.co.in/features): Full feature list
+
+## Support
+
+- [Contact](https://www.billtrack.co.in/contact): Contact the Bill-Track team
+- [FAQ](https://www.billtrack.co.in/faq): Frequently asked questions
+
+## Optional
+
+- [Blog](https://www.billtrack.co.in/blog): Guides on invoicing and billing

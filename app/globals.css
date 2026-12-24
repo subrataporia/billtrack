@@ -3,24 +3,557 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --primary: #EB6324;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --font-sans: var(--font-open-sans);
+  --font-heading: var(--font-work-sans);
+}
+
+/* Extra breakpoint (1440px) between xl (1280px) and 2xl (1536px): from here the page has
+   side margin again, so hero floating cards can hang further out. A theme
+   breakpoint is ordered after xl; an arbitrary min-[1440px]: variant is not. */
+@theme {
+  --breakpoint-wide: 90rem; /* 1440px */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --primary: #EB6324;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
+}
+
+/* Work Sans for all headings */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading), sans-serif;
+  }
+}
+
+/* ---------------- "How Bill-Track helps" section (About.tsx) ---------------- */
+
+/* Matches elements inside a <Reveal> that has scrolled into view */
+@custom-variant in-view (&:where([data-visible="true"] *));
+
+@theme {
+  --animate-row-in: row-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-toggle-knob: toggle-knob 0.4s ease-in-out both;
+  --animate-toggle-track: toggle-track 0.4s ease-in-out both;
+  --animate-shine: shine 3.5s ease-in-out infinite;
+  --animate-msg-first: msg-first 7s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+  --animate-msg-second: msg-second 7s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+  --animate-tick-read: tick-read 7s linear infinite both;
+  --animate-receipt-print: receipt-print 7s linear infinite both;
+  --animate-qr-scan: qr-scan 2.4s ease-in-out infinite;
+
+  /* Bill rows slide in one by one (stagger with animation-delay) */
+  @keyframes row-in {
+    from {
+      opacity: 0;
+      transform: translateX(-14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Gentle up-down bob for the floating chips */
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+
+  /* "Works offline" switch flips from off to on (to = the element's own style) */
+  @keyframes toggle-knob {
+    from {
+      translate: 0 0;
+    }
+  }
+  @keyframes toggle-track {
+    from {
+      background-color: #d4d4d8;
+    }
+  }
+
+  /* Light sweep across the "Save & send" button */
+  @keyframes shine {
+    0% {
+      transform: translateX(-120%) skewX(-20deg);
+    }
+    35%,
+    100% {
+      transform: translateX(420%) skewX(-20deg);
+    }
+  }
+
+  /* WhatsApp card arrives, then SMS card; both leave together and loop */
+  @keyframes msg-first {
+    0% {
+      opacity: 0;
+      transform: translateY(14px) scale(0.97);
+    }
+    8%,
+    86% {
+      opacity: 1;
+      transform: none;
+    }
+    94%,
+    100% {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes msg-second {
+    0%,
+    14% {
+      opacity: 0;
+      transform: translateY(14px) scale(0.97);
+    }
+    22%,
+    86% {
+      opacity: 1;
+      transform: none;
+    }
+    94%,
+    100% {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  /* WhatsApp ticks turn blue ("read") a moment after the message arrives */
+  @keyframes tick-read {
+    0%,
+    30% {
+      color: #a1a1aa;
+    }
+    36%,
+    100% {
+      color: #38bdf8;
+    }
+  }
+
+  /* Receipt feeds out of the printer in small steps, holds, then resets */
+  @keyframes receipt-print {
+    0% {
+      transform: translateY(-100%);
+      animation-timing-function: steps(14, end);
+    }
+    40%,
+    88% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    94% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    95%,
+    100% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+  }
+
+  /* Scan line moving over the UPI QR */
+  @keyframes qr-scan {
+    0%,
+    100% {
+      top: 0;
+    }
+    50% {
+      top: calc(100% - 2px);
+    }
+  }
+}
+
+/* ---------------- "Why choose us" section (WhyChooseUs.tsx) ---------------- */
+/* Also reuses float, msg-first from the block above */
+
+@theme {
+  --animate-pop: pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-bar-grow: bar-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-coin-drop: coin-drop 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  --animate-draw: draw 0.9s ease-out both;
+  --animate-burst: burst 2.6s ease-out infinite both;
+  --animate-pulse-ring: pulse-ring 1.8s ease-out infinite;
+  --animate-phone-ring: phone-ring 3.5s ease-in-out infinite;
+  --animate-check-loop: check-loop 4.5s ease-out infinite both;
+  --animate-receipt-feed: receipt-feed 6s linear infinite both;
+  --animate-rise: rise 1.8s ease-in infinite both;
+  --animate-blink: blink 1.6s ease-in-out infinite;
+  --animate-sway: sway 4s ease-in-out infinite;
+
+  /* Badge / check mark pops in with a small overshoot */
+  @keyframes pop {
+    0% {
+      opacity: 0;
+      transform: scale(0);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Document lines grow from the left */
+  @keyframes bar-grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  /* Coins (and the top box) drop into place */
+  @keyframes coin-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-26px);
+    }
+  }
+
+  /* SVG stroke draws itself (needs pathLength=1 and stroke-dasharray=1) */
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  /* "Attention" dashes flash out, then pause */
+  @keyframes burst {
+    0% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    15% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    45%,
+    100% {
+      opacity: 0;
+      transform: scale(1.1);
+    }
+  }
+
+  /* Ring spreading out from the play button */
+  @keyframes pulse-ring {
+    from {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.9);
+    }
+  }
+
+  /* Phone shakes like it just got a message, then rests */
+  @keyframes phone-ring {
+    0%,
+    55%,
+    100% {
+      transform: rotate(0);
+    }
+    60% {
+      transform: rotate(-5deg);
+    }
+    65% {
+      transform: rotate(5deg);
+    }
+    70% {
+      transform: rotate(-3deg);
+    }
+    75% {
+      transform: rotate(3deg);
+    }
+    80% {
+      transform: rotate(0);
+    }
+  }
+
+  /* Checklist ticks appear, hold, clear, and loop (stagger with delay) */
+  @keyframes check-loop {
+    0%,
+    8% {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    16%,
+    84% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    94%,
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+
+  /* Receipt feeds UP out of the printer in steps, holds, then resets */
+  @keyframes receipt-feed {
+    0% {
+      transform: translateY(100%);
+      animation-timing-function: steps(12, end);
+    }
+    40%,
+    86% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    93% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    94%,
+    100% {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+  }
+
+  /* Upload arrows rise out of the cloud */
+  @keyframes rise {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    30% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-16px);
+    }
+  }
+
+  /* Status lights blink */
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  /* Plant leaves sway */
+  @keyframes sway {
+    0%,
+    100% {
+      transform: rotate(-4deg);
+    }
+    50% {
+      transform: rotate(4deg);
+    }
+  }
+}
+
+/* ---------------- "Download app" banner (DownloadApp.tsx) ---------------- */
+/* Also reuses float, row-in, shine from the blocks above */
+
+@theme {
+  --animate-phone-in: phone-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-ring-pulse: ring-pulse 5s ease-in-out infinite;
+
+  /* Phones rise up into the banner */
+  @keyframes phone-in {
+    from {
+      opacity: 0;
+      transform: translateY(60px);
+    }
+  }
+
+  /* Background rings breathe slowly */
+  @keyframes ring-pulse {
+    0%,
+    100% {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+  }
+}
+
+/* ---------------- "Business solutions" industry columns (Industry.tsx) ---------------- */
+
+/* `inline` so the var()s are read on each column, which sets its own --duration and --delay */
+@theme inline {
+  --animate-marquee-down: marquee-down var(--duration, 28s) linear var(--delay, 0s) infinite;
+}
+
+@theme {
+  /* The track holds the card list twice; moving it by one copy (-50%) loops with no jump */
+  @keyframes marquee-down {
+    from {
+      transform: translateY(-50%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ---------------- FAQ accordion (FAQs.tsx) ---------------- */
+
+/* Answers slide open and closed where the browser supports ::details-content
+   (other browsers just open them instantly) */
+@supports selector(::details-content) {
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.3s ease,
+      content-visibility 0.3s allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faq-item::details-content {
+      transition: none;
+    }
+  }
+}
+
+/* ---------------- Download buttons ---------------- */
+
+@theme {
+  /* Download arrow drops into the tray, then springs back up */
+  --animate-arrow-drop: arrow-drop 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+
+  @keyframes arrow-drop {
+    0%,
+    100% {
+      transform: translateY(-1.5px);
+    }
+    50% {
+      transform: translateY(2.5px);
+    }
+  }
+}
+
+/* ---------------- "Features" card icons (Features.tsx) ---------------- */
+/* Loops start when the card scrolls into view (in-view: variant).
+   SVG parts that scale or move need [transform-box:fill-box]. */
+
+@theme {
+  --animate-icon-write: icon-write 4s ease-in-out infinite both;
+  --animate-icon-bar: icon-bar 3s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+  --animate-icon-key: icon-key 2.4s ease-in-out infinite both;
+  --animate-icon-slice: icon-slice 3s ease-in-out infinite;
+  --animate-icon-drive: icon-drive 1.4s ease-in-out infinite;
+
+  /* Text lines write themselves, hold, fade, repeat
+     (needs pathLength=1 and stroke-dasharray=1) */
+  @keyframes icon-write {
+    0% {
+      stroke-dashoffset: 1;
+      opacity: 1;
+    }
+    25%,
+    80% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    92%,
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+
+  /* Chart bars grow from the bottom, hold, drop, repeat */
+  @keyframes icon-bar {
+    0% {
+      transform: scaleY(0);
+    }
+    30%,
+    80% {
+      transform: scaleY(1);
+    }
+    95%,
+    100% {
+      transform: scaleY(0);
+    }
+  }
+
+  /* Calculator keys light up as if pressed */
+  @keyframes icon-key {
+    0%,
+    30%,
+    100% {
+      opacity: 0.25;
+    }
+    10% {
+      opacity: 1;
+    }
+  }
+
+  /* Pie slice slides out and back */
+  @keyframes icon-slice {
+    0%,
+    20%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50%,
+    70% {
+      transform: translate(1.5px, -1.5px);
+    }
+  }
+
+  /* Truck bumps along the road */
+  @keyframes icon-drive {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    25% {
+      transform: translate(0.5px, -1px);
+    }
+    50% {
+      transform: translate(1px, 0);
+    }
+    75% {
+      transform: translate(0.5px, -0.5px);
+    }
+  }
+}
+
+/* ---------------- Legal modal (LegalLinks.tsx) ---------------- */
+
+/* No page scrolling behind an open modal */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
