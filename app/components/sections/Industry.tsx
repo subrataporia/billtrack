@@ -18,11 +18,11 @@ export default function Industry() {
       <Reveal className="relative z-10 mx-auto mt-10 max-w-3xl px-4 text-center lg:mt-12">
         <p className="text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase">Business solutions</p>
         <h2 id="industries-title" className="mt-6 text-3xl font-bold tracking-tight text-balance text-zinc-900 sm:text-5xl">
-          <span className="block">Built for shops</span>
-          <Highlight>across 90 business types</Highlight>
+          <span className="block">Made Made For Shops</span>
+          <Highlight>Across 90 Business Types</Highlight>
         </h2>
         <p className="mt-6 text-lg text-balance text-zinc-600">
-          From kirana stores to garages — {siteConfig.name} fits the way your business bills.
+          From kirana stores to garages — a retail billing app that fits smoothly.
         </p>
         <a
           href={siteConfig.appDownloadUrl}

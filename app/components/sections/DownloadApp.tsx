@@ -70,7 +70,7 @@ export default function DownloadApp() {
                 Try {siteConfig.name} <span className="text-primary">free</span> on your phone
               </h2>
               <p className="mt-4 max-w-md text-lg leading-relaxed text-zinc-600">
-                Start on the Free plan — your first bill takes just a few taps.
+                Begin on the Free plan — make quick bills on this mobile billing app.
               </p>
               <div>
                 <a

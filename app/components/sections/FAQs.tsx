@@ -13,33 +13,33 @@ import Highlight from "@/app/components/ui/Highlight";
 
 const faqs = [
   {
-    question: "Can I create both GST and non-GST bills?",
-    answer: `Yes. ${siteConfig.name} makes customised GST and non-GST bills with your business details.`,
+    question: "Can I make both GST and non-GST bills?",
+    answer: `Yes. This GST billing app for small business creates both bill types.`,
   },
   {
-    question: "Can I send bills on WhatsApp or by SMS?",
-    answer: "Yes. Send any bill to your customer on WhatsApp or as an SMS, straight from the app.",
+    question: "Can I share bills on WhatsApp or by SMS?",
+    answer: "Yes. Share saved bills on WhatsApp or SMS from this invoice app.",
   },
   {
-    question: "Can I print bills on a POS printer?",
-    answer: "Yes. Print bills and receipts at the counter on a supported POS printer.",
+    question: "Can I print bills using a POS printer?",
+    answer: "Yes. Connect a compatible POS printer to print receipts with UPI QR.",
   },
   {
-    question: `Does ${siteConfig.name} work without internet?`,
-    answer: `Yes. ${siteConfig.name} works offline, so you can keep billing when your connection drops.`,
+    question: `Does BillTrack run without internet?`,
+    answer: `Yes. Create bills offline in this mobile billing app and sync online.`,
   },
   {
-    question: "Is my business data secure?",
-    answer: "Yes. Your business data is encrypted and backed up.",
+    question: "Is my shop data safe?",
+    answer: "Yes. All your shop bills stay safely encrypted and backed up online.",
   },
   {
     // TODO: list what the Free plan includes (and its limits, if any)
-    question: "What does the Free plan include?",
-    answer: "The Free plan lets you start billing straight away — your first bill takes just a few taps. Sales analytics is included on every plan.",
+    question: "What is inside the Free plan?",
+    answer: "Start setup and billing free with the BillTrack GST Invoice Billing App.",
   },
   {
-    question: "How do I get help?",
-    answer: `Email us at ${siteConfig.email} or call ${siteConfig.phone}.`,
+    question: "How can I reach support?",
+    answer: `Email our team anytime at ${siteConfig.email} for quick billing and setup help..`,
   },
 ];
 
@@ -61,10 +61,10 @@ export default function FAQs() {
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <p className="text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase">FAQ</p>
           <h2 id="faq-title" className="mt-6 text-3xl font-bold tracking-tight text-balance text-zinc-900 sm:text-5xl">
-            Questions, <Highlight>answered</Highlight>
+            Got <Highlight>questions?</Highlight>
           </h2>
           <p className="mt-6 max-w-md text-lg text-zinc-600">
-            Everything you need to know about billing with <span className="whitespace-nowrap">{siteConfig.name}.</span>
+            Quick, clear answers about everyday shop billing with <span className="whitespace-nowrap">{siteConfig.name}.</span>
           </p>
         </Reveal>
 

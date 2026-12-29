@@ -11,14 +11,13 @@ import Highlight from "@/app/components/ui/Highlight";
  * `in-view:` variant. Keyframes live in globals.css ("Why choose us" block)
  * and are switched off for users who prefer reduced motion.
  *
- * The two video cards autoplay a muted, looping video (<AutoplayVideo>) that
+ * The "Print bill" card autoplays a muted, looping video (<AutoplayVideo>) that
  * fills the card. Until a file exists at the path below, the card shows its
  * animated mock instead.
  */
 
 const videos = {
-  // TODO: add these files (short, muted, ~1-3 MB each, portrait or square)
-  whatsapp: "/videos/whatsapp-bill.mp4",
+  // TODO: add this file (short, muted, ~1-3 MB, portrait or square)
   print: "/videos/print-bill.mp4",
 };
 
@@ -212,6 +211,77 @@ function GstArt() {
 
 /* ---------------- Card 2: WhatsApp bill ---------------- */
 
+// Dummy bill shown on the phone (same numbers as the bill in About.tsx)
+const sampleBill = {
+  shop: "Shree Kirana Store",
+  no: "INV/26-27/9",
+  items: [
+    { name: "Basmati rice 5 kg", qty: 1, amount: "450.00" },
+    { name: "Sunflower oil 1 L", qty: 2, amount: "360.00" },
+    { name: "Toor dal 1 kg", qty: 1, amount: "160.00" },
+    { name: "Tea 250 g", qty: 1, amount: "140.00" },
+  ],
+  totals: [
+    { label: "Subtotal", amount: "1,110.00" },
+    { label: "CGST 2.5%", amount: "27.75" },
+    { label: "SGST 2.5%", amount: "27.75" },
+  ],
+  total: "1,165.50",
+};
+
+/* GST bill as the customer sees it in the chat; rows fill in one by one */
+function BillTemplate() {
+  const totalsStart = 800 + sampleBill.items.length * 200;
+  return (
+    <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white text-[9px] leading-tight text-zinc-600">
+      <div className="flex items-center justify-between bg-primary px-2 py-1.5 text-white">
+        <span className="font-heading text-[10px] font-bold">{sampleBill.shop}</span>
+        <span className="text-[7px] font-semibold tracking-wide uppercase">Tax invoice</span>
+      </div>
+
+      <div className="px-2 pt-1.5 pb-2">
+        <div className="flex justify-between text-[8px] text-zinc-500">
+          <span>{sampleBill.no}</span>
+          <span>Cash sale</span>
+        </div>
+
+        <div className="mt-1.5 grid grid-cols-[1fr_1.5rem_3rem] rounded-sm bg-orange-50 px-1 py-0.5 text-[8px] font-semibold text-zinc-700">
+          <span>Item</span>
+          <span className="text-center">Qty</span>
+          <span className="text-right">Amount</span>
+        </div>
+        {sampleBill.items.map((item, i) => (
+          <div
+            key={item.name}
+            className="grid grid-cols-[1fr_1.5rem_3rem] border-b border-zinc-100 px-1 py-[3px] motion-safe:in-view:animate-row-in"
+            style={delay(800 + i * 200)}
+          >
+            <span className="truncate font-medium text-zinc-900">{item.name}</span>
+            <span className="text-center">{item.qty}</span>
+            <span className="text-right">{item.amount}</span>
+          </div>
+        ))}
+
+        <div className="mt-1 space-y-0.5 px-1 motion-safe:in-view:animate-row-in" style={delay(totalsStart)}>
+          {sampleBill.totals.map((row) => (
+            <div key={row.label} className="flex justify-between">
+              <span>{row.label}</span>
+              <span>{row.amount}</span>
+            </div>
+          ))}
+        </div>
+        <div
+          className="mt-1.5 flex justify-between rounded-sm bg-primary/10 px-1 py-1 text-[11px] font-bold text-zinc-900 motion-safe:in-view:animate-row-in"
+          style={delay(totalsStart + 200)}
+        >
+          <span>Total</span>
+          <span>₹{sampleBill.total}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function WhatsAppArt() {
   return (
     <ShopBackdrop>
@@ -219,7 +289,7 @@ function WhatsAppArt() {
 
       {/* Phone turned in 3D, cut off by the card edge */}
       <div
-        className="absolute top-8 left-1/2 w-52 -translate-x-1/2 -rotate-6 rounded-t-[2rem] border-[6px] border-b-0 border-zinc-900 bg-white shadow-[9px_6px_0_#3f3f46,0_34px_50px_-10px_rgba(0,0,0,0.55)]"
+        className="absolute top-6 left-1/2 w-60 -translate-x-1/2 -rotate-6 overflow-hidden rounded-t-[2rem] border-[6px] border-b-0 border-zinc-900 bg-white shadow-[9px_6px_0_#3f3f46,0_34px_50px_-10px_rgba(0,0,0,0.55)]"
         style={{ transform: "perspective(900px) rotateY(-16deg) rotateX(6deg)" }}
       >
         <div className="flex items-center justify-between bg-emerald-700 px-4 pt-2 text-[9px] font-semibold text-white/90">
@@ -235,36 +305,19 @@ function WhatsAppArt() {
               <path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 13.6c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.1z" />
             </svg>
           </span>
-          <span className="text-sm font-semibold">WhatsApp</span>
+          <span className="text-xs font-semibold">{sampleBill.shop}</span>
         </div>
 
-        {/* Chat */}
-        <div className="relative h-64 bg-[#e7efe1] p-3">
-          <span className="pointer-events-none absolute inset-0 bg-linear-to-br from-white/40 via-transparent to-transparent" />
+        {/* Chat: the bill arrives as a message */}
+        <div className="relative h-80 bg-[#e7efe1] p-2">
           <div
-            className="relative rounded-xl rounded-tl-sm bg-white p-3 shadow-[0_3px_0_#d4d4d8,0_12px_20px_-6px_rgba(0,0,0,0.3)] motion-safe:in-view:animate-msg-first"
-            style={delay(500)}
+            className="relative rounded-xl rounded-tl-sm bg-white p-1.5 shadow-[0_3px_0_#d4d4d8,0_12px_20px_-6px_rgba(0,0,0,0.3)] motion-safe:in-view:animate-row-in"
+            style={delay(400)}
           >
-            <p className="font-heading text-base font-bold text-zinc-900">Invoice</p>
-            <p className="text-[9px] font-medium text-zinc-500">#INV/26-27/001</p>
-            <div className="relative mt-2 space-y-1.5">
-              <span className="block h-1.5 w-4/5 rounded-full bg-zinc-200" />
-              <span className="block h-1.5 w-3/5 rounded-full bg-zinc-200" />
-              <span className="block h-1.5 w-2/3 rounded-full bg-zinc-200" />
-              <span className="block h-1.5 w-1/2 rounded-full bg-zinc-200" />
-              {/* Play button with a pulsing ring */}
-              <span className="absolute top-1/2 left-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center">
-                <span className="absolute inset-0 rounded-full bg-zinc-700/40 motion-safe:in-view:animate-pulse-ring" />
-                <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-b from-zinc-500 to-zinc-800 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_8px_rgba(0,0,0,0.35)]">
-                  <svg className="ml-0.5 h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M6 4l15 8-15 8z" />
-                  </svg>
-                </span>
-              </span>
-            </div>
-            <div className="mt-3 flex items-center justify-between border-t border-zinc-100 pt-2 text-xs">
-              <span className="text-zinc-600">Total</span>
-              <span className="font-bold text-zinc-900">₹1,250.00</span>
+            <BillTemplate />
+            <div className="flex items-center justify-between px-1 pt-1.5 pb-0.5 text-[8px] text-zinc-500">
+              <span>Thank you for shopping with us!</span>
+              <span>10:24</span>
             </div>
           </div>
         </div>
@@ -530,7 +583,7 @@ function SecureArt() {
                 style={delay(row * 270 + led * 180)}
               />
             ))}
-          </span>
+          </span> 
         </Box3D>
       ))}
 
@@ -577,20 +630,18 @@ export default function WhyChooseUs() {
           <path d="M9 7h6M9 11h6M9 15h3" />
         </svg>
         <div>
-          <h3 className="text-2xl font-bold text-zinc-900">GST bill available</h3>
-          <p className="mt-1 text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase">GST &amp; non-GST bills</p>
+          <h3 className="text-2xl font-bold text-zinc-900">GST Billing Ready</h3>
+          <p className="mt-1 text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase">GST &amp; NON-GST Bills</p>
         </div>
       </div>
     </article>,
 
-    /* 2. WhatsApp bill (video) */
+    /* 2. WhatsApp bill */
     <article key="whatsapp" className={cardClass}>
-      <AutoplayVideo
-        src={videos.whatsapp}
-        label="Sending a bill on WhatsApp in one tap"
-        fallback={<WhatsAppArt />}
-        className="flex flex-1 flex-col overflow-hidden"
-      />
+      {/* The art fills the card, so the title is for screen readers only */}
+      <h3 className="sr-only">WhatsApp Bill</h3>
+      <p className="sr-only">Send the full GST bill to your customer on WhatsApp.</p>
+      <WhatsAppArt />
     </article>,
 
     /* 3. SMS bill */
@@ -601,12 +652,12 @@ export default function WhyChooseUs() {
           <text x="18" y="19.5" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="currentColor" fontFamily="system-ui, sans-serif">SMS</text>
         </svg>
       </IconTile>
-      <h3 className="mt-6 text-2xl font-bold text-zinc-900">SMS bill</h3>
-      <p className="mt-2 max-w-[15rem] leading-relaxed text-zinc-600">Send the bill to any mobile number as an SMS.</p>
+      <h3 className="mt-6 text-2xl font-bold text-zinc-900">SMS Bill</h3>
+      <p className="mt-2 max-w-[15rem] leading-relaxed text-zinc-600">Text the bill to any phone number via quick SMS.</p>
       <SmsArt />
     </article>,
 
-    /* 4. Predefined product items */
+    /* 4. Saved Product List */
     <article key="products" className={`${cardClass} p-7`}>
       <IconTile className="bg-orange-100 text-primary">
         <svg className="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
@@ -614,9 +665,9 @@ export default function WhyChooseUs() {
           <path d="M3 8l9 5 9-5M12 13v8M7.5 5.5l9 5" />
         </svg>
       </IconTile>
-      <h3 className="mt-5 text-2xl font-bold text-zinc-900">Predefined product items</h3>
+      <h3 className="mt-5 text-2xl font-bold text-zinc-900">Saved Product List</h3>
       <p className="mt-2 leading-relaxed text-zinc-600">
-        Save your products once, then pick them while billing — no retyping.
+        Add your items once, then tap them while billing — zero retyping.
       </p>
       <ProductsArt />
     </article>,
@@ -631,7 +682,7 @@ export default function WhyChooseUs() {
       />
     </article>,
 
-    /* 6. Data secure */
+    /* 6. Data protected */
     <article key="secure" className={`${cardClass} p-7`}>
       <IconTile className="bg-orange-100 text-primary">
         <svg className="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
@@ -640,8 +691,8 @@ export default function WhyChooseUs() {
           <path d="M10 11V9.5a2 2 0 014 0V11" />
         </svg>
       </IconTile>
-      <h3 className="mt-5 text-2xl font-bold text-zinc-900">Data secure</h3>
-      <p className="mt-1 text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase">Encrypted &amp; backed up</p>
+      <h3 className="mt-5 text-2xl font-bold text-zinc-900">Data protected</h3>
+      <p className="mt-1 text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase">ENCRYPTED & BACKED UP</p>
       <SecureArt />
     </article>,
   ];
@@ -656,11 +707,11 @@ export default function WhyChooseUs() {
         <Reveal className="mx-auto max-w-5xl text-center">
           <p className="text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase">Why choose us</p>
           <h2 className="mt-6 text-3xl font-bold tracking-tight text-balance text-zinc-900 sm:text-5xl">
-            Why small businesses choose{" "}
+            Why Shop Owners Trust{" "}
             <Highlight>{siteConfig.name}</Highlight>
           </h2>
           <p className="mt-6 text-lg text-zinc-600">
-            Bill on your phone, then send it on WhatsApp, by SMS or print it — with your data kept safe.
+            Use BillTrack GST Invoice Billing App to bill, send on WhatsApp, by SMS or print — with all data safe.
           </p>
         </Reveal>
 

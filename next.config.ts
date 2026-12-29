@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    // Hostinger's build sandbox refuses loopback TCP connections, which the default
+    // 'childProcesses' strategy needs to run the Tailwind loader on globals.css.
+    turbopackPluginRuntimeStrategy: "workerThreads",
   },
 
   cacheComponents: true,

@@ -69,7 +69,7 @@ export default async function Footer() {
               <Image src="/images/logo-light.png" alt={`${siteConfig.name} logo`} width={160} height={34} />
             </Link>
             <p className="mt-6 max-w-sm leading-relaxed text-zinc-400">
-              GST billing software for small businesses, retailers, wholesalers and distributors.
+              GST billing software India: helping shops, retailers, wholesalers and distributors.
             </p>
             <a
               href={`mailto:${siteConfig.email}`}
@@ -122,10 +122,10 @@ export default async function Footer() {
           {/* Get the app */}
           <div className="rounded-3xl border border-white/10 bg-white/5 p-7 sm:order-2 sm:self-start lg:order-none">
             <h2 className="font-heading text-xl font-bold text-white sm:text-2xl">
-              Get the {siteConfig.name} <span className="text-primary">app</span>
+              Use the {siteConfig.name} <span className="text-primary">app</span>
             </h2>
             <p className="mt-3 leading-relaxed text-zinc-400">
-              Download it, save your products once, and start billing from your phone.
+              Install it, add your items once, and start billing on your phone.
             </p>
             <a
               href={siteConfig.appDownloadUrl}
