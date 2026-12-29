@@ -35,26 +35,26 @@ import Highlight from "@/app/components/ui/Highlight";
 const STEPS = [
   {
     slug: "step-01-download-app",
-    title: "Download the app",
-    text: `Find ${siteConfig.name} on Google Play and get started.`,
+    title: "Install the App",
+    text: `Get this retail billing app and create your account.`,
     duration: 10, // seconds, must match the video file
   },
   {
     slug: "step-02-business-products",
-    title: "Add business & products",
-    text: "Set up your business details and create your product catalogue.",
+    title: "Add Shop & Items",
+    text: "Enter your shop details and save your items once.",
     duration: 18,
   },
   {
     slug: "step-03-create-bill",
-    title: "Make the bill",
-    text: "Select products, apply discounts and create a bill in a few taps.",
+    title: "Create the Bill",
+    text: "Pick customer and items — get GST or non-GST bills in just a few taps.",
     duration: 14,
   },
   {
     slug: "step-04-send-print",
-    title: "Send or print",
-    text: "Share invoices on WhatsApp or print using a supported POS printer.",
+    title: "Share or Print",
+    text: "Send via WhatsApp, drop an SMS or print with a POS printer.",
     duration: 10,
   },
 ];
@@ -305,8 +305,8 @@ export default function StepGuide() {
           <Reveal className="mb-10">
             <p className="text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase">How it works</p>
             <h2 id="steps-title" className="mt-6 text-3xl font-bold tracking-tight text-balance text-zinc-900 sm:text-5xl">
-              Start billing in{" "}
-              <Highlight>four steps</Highlight>
+              Start Invoicing in{" "}
+              <Highlight>Four Steps</Highlight>
             </h2>
             <p className="mt-6 text-lg text-balance text-zinc-600">
               Install the app, add your products, and send your first bill in minutes. Watch how it works.

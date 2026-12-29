@@ -276,10 +276,10 @@ export default function About() {
             How {siteConfig.name} helps
           </p>
           <h2 className="mt-6 text-3xl font-bold tracking-tight text-balance text-zinc-900 sm:text-5xl">
-            Billing <Highlight>made simple</Highlight> for small businesses
+            GST <Highlight>Billing App</Highlight> for Small Businesses
           </h2>
           <p className="mx-auto mt-6 max-w-3xl text-lg text-balance text-zinc-600">
-            Bill on your phone, then send it by SMS or WhatsApp — or print it at the counter.
+            Make bills in one invoice app, share on WhatsApp or SMS — or print them at the counter.
           </p>
         </Reveal>
 
@@ -288,7 +288,7 @@ export default function About() {
           <Reveal className="h-full lg:row-span-2">
             <article className={`${cardClass} flex flex-col`}>
               <CardText
-                title="Bill on your phone"
+                title="Bill from your phone"
                 icon={
                   <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinejoin="round" d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z" />
@@ -296,7 +296,7 @@ export default function About() {
                   </svg>
                 }
               >
-                Add the customer and items — {siteConfig.name} works out GST and the total for you.
+                Pick the customer and items — {siteConfig.name} adds GST and the final total for you.he total for you.
               </CardText>
               <div className="mt-12 -mb-6 flex flex-1 items-end sm:-mb-8">
                 <PhoneMock />
@@ -307,14 +307,14 @@ export default function About() {
           <Reveal className="h-full" delay={120}>
             <article className={`${cardClass} flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between`}>
               <CardText
-                title="Send by SMS or WhatsApp"
+                title="Share via WhatsApp or SMS"
                 icon={
                   <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
                   </svg>
                 }
               >
-                Your customer gets the bill on their phone the moment the sale is done.
+                Your customer receives the bill on their phone right as you wrap the sale.
               </CardText>
               <MessagesMock />
             </article>
@@ -323,7 +323,7 @@ export default function About() {
           <Reveal className="h-full" delay={240}>
             <article className={`${cardClass} flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between`}>
               <CardText
-                title="Print on a POS printer"
+                title="Print with a POS printer"
                 icon={
                   <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" />
@@ -331,7 +331,7 @@ export default function About() {
                   </svg>
                 }
               >
-                Print a receipt for walk-in customers, with a UPI QR to collect payment.
+                Hand walk-in buyers a neat receipt, complete with a UPI QR for payment.
               </CardText>
               <ReceiptMock />
             </article>

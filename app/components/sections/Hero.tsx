@@ -29,7 +29,7 @@ export default function Hero() {
               <span className="rounded-full bg-primary px-3 py-0.5 text-xs font-medium text-white">
                 New
               </span>
-              Billing app for small businesses
+              GST invoice Billing App
             </div>
 
             {/* Heading: same style as the section headings (Highlight underline).
@@ -44,8 +44,7 @@ export default function Hero() {
 
             {/* Description */}
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-600">
-              Bill customers, send bills by SMS or WhatsApp and print receipts on
-              a POS printer — all from one mobile app.
+              Make bills, send by SMS or WhatsApp and print POS receipts — all built into the BillTrack GST Invoice Billing App.
             </p>
 
             {/* Download button */}

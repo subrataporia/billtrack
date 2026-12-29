@@ -40,14 +40,23 @@ export default function Navbar() {
           <Image src="/images/logo.png" alt="Logo" width={180} height={32} loading="eager" />
         </Link>
         <div className="flex items-start gap-3">
-          {/* Download button: icon only on phones, with text from sm */}
+          {/* Download button: icon only on phones, with text from sm.
+              A glow ring and a light sweep draw the eye; both rest on hover/focus */}
           <a
             href={siteConfig.appDownloadUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Download App"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 sm:px-5"
+            className="group/cta relative inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-3 font-semibold text-white shadow-lg shadow-primary/30 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/40 sm:px-5"
           >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-xl motion-safe:animate-cta-glow group-hover/cta:animate-none group-focus-visible/cta:animate-none"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl before:absolute before:inset-y-0 before:left-0 before:w-1/4 before:[transform:translateX(-150%)] before:bg-white/35 motion-safe:before:animate-shine group-hover/cta:before:animate-none group-focus-visible/cta:before:animate-none"
+            />
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v12m0 0l-5-5m5 5l5-5" className="motion-safe:animate-arrow-drop" />
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 20h14" />

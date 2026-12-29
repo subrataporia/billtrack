@@ -44,8 +44,8 @@ const calcKeys: [number, number, number][] = [
 
 const features: { title: string; description: string; icon: ReactNode }[] = [
   {
-    title: "GST & non-GST billing",
-    description: "Professional, customised invoices for every kind of sale.",
+    title: "GST & Non-GST Billing",
+    description: "Clean, customised bills ready for every daily sale.",
     icon: (
       <svg {...iconProps}>
         <path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z" />
@@ -56,8 +56,8 @@ const features: { title: string; description: string; icon: ReactNode }[] = [
     ),
   },
   {
-    title: "Invoice management",
-    description: "Create, print and share invoices online with customers.",
+    title: "Invoice Management",
+    description: "Share bills using online GST invoice billing software.",
     icon: (
       <svg {...iconProps}>
         <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
@@ -69,7 +69,7 @@ const features: { title: string; description: string; icon: ReactNode }[] = [
   },
   {
     title: "Accounting",
-    description: "Core accounting, bank reconciliation, expenses and cash flow.",
+    description: "Manage expenses, bank reconciliation, accounts, and cash flow.",
     icon: (
       <svg {...iconProps}>
         <rect x="4" y="2" width="16" height="20" rx="2" />
@@ -86,8 +86,8 @@ const features: { title: string; description: string; icon: ReactNode }[] = [
     ),
   },
   {
-    title: "Sales analytics",
-    description: "See how sales are moving, on every plan.",
+    title: "Sales Analytics",
+    description: "Check how your sales move, on every plan.",
     icon: (
       <svg {...iconProps}>
         <path d="M3 20h18" />
@@ -103,8 +103,8 @@ const features: { title: string; description: string; icon: ReactNode }[] = [
     ),
   },
   {
-    title: "Business reports",
-    description: "Evaluate performance with ready reports.",
+    title: "Business Reports",
+    description: "Review performance using ready reports.",
     icon: (
       <svg {...iconProps}>
         <path d="M21 12A9 9 0 1112 3" />
@@ -113,8 +113,8 @@ const features: { title: string; description: string; icon: ReactNode }[] = [
     ),
   },
   {
-    title: "E-way bills",
-    description: "Generate e-way bills for goods on the move.",
+    title: "E-way Bills",
+    description: "Prepare e-way bills for goods on the road.",
     icon: (
       <svg {...iconProps}>
         <g className="motion-safe:in-view:animate-icon-drive">
@@ -137,7 +137,7 @@ export default function Features() {
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase">Features</p>
           <h2 className="mt-6 text-3xl font-bold tracking-tight text-balance text-zinc-900 sm:text-5xl">
-            Everything you need to bill and <Highlight>run your business</Highlight>
+            A One-stop Billing Solution to <Highlight>Run Your Daily Business</Highlight>
           </h2>
           <p className="mt-6 text-lg text-balance text-zinc-600">
             {/* \u2011 = non-breaking hyphen, so "e-way" never splits across lines */}

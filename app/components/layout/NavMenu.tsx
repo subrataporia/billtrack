@@ -4,8 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { sectionLinks } from "@/app/lib/sections";
 import SectionLink from "@/app/components/ui/SectionLink";
 
-const links = [{ label: "Home", sectionId: "top" }, ...sectionLinks];
-
 export default function NavMenu() {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -65,7 +63,7 @@ export default function NavMenu() {
         }`}
       >
         <ul>
-          {links.map((link, i) => (
+          {sectionLinks.map((link, i) => (
             <li
               key={link.sectionId}
               // Links slide in one after another when opening
