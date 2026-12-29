@@ -583,7 +583,7 @@ function SecureArt() {
                 style={delay(row * 270 + led * 180)}
               />
             ))}
-          </span>
+          </span> 
         </Box3D>
       ))}
 
