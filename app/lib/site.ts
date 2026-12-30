@@ -3,9 +3,9 @@
 
 export const siteConfig = {
   name: "BillTrack",
-  title: "Online Billing Software India | GST Bill Software India - Bill-Track",
+  title: "GST Invoice Billing App for Small Business | BillTrack",
   description:
-    "Get the best Online Billing Software in India. Simplify invoicing with our GST Bill Software India, designed for accuracy and ease",
+    "GST invoice billing app or manual billing? Switch to BillTrack, a GST Invoice billing app for small business, for instant e-invoicing, inventory and GST reports.",
   url: "https://www.billtrack.co.in",
   locale: "en_IN",
   keywords: [
@@ -15,7 +15,7 @@ export const siteConfig = {
     "invoice software india",
     "billing software for small business",
   ],
-  author: "BillTrack Team",
+  author: "BillTrack",
   company: "Turain Software Pvt. Ltd.",
   companyUrl: "https://turaingrp.com/",
   twitterHandle: "@billtrack", // TODO: real handle
