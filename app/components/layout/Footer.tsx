@@ -69,7 +69,7 @@ export default async function Footer() {
               <Image src="/images/logo-light.png" alt={`${siteConfig.name} logo`} width={160} height={34} />
             </Link>
             <p className="mt-6 max-w-sm leading-relaxed text-zinc-400">
-              GST billing software India: helping shops, retailers, wholesalers and distributors.
+              GST Invoice Billing App: helping shops, retailers, wholesalers and distributors.
             </p>
             <a
               href={`mailto:${siteConfig.email}`}
@@ -122,7 +122,7 @@ export default async function Footer() {
           {/* Get the app */}
           <div className="rounded-3xl border border-white/10 bg-white/5 p-7 sm:order-2 sm:self-start lg:order-none">
             <h2 className="font-heading text-xl font-bold text-white sm:text-2xl">
-              Use the {siteConfig.name} <span className="text-primary">app</span>
+              Use the {siteConfig.name} <span className="text-primary">App</span>
             </h2>
             <p className="mt-3 leading-relaxed text-zinc-400">
               Install it, add your items once, and start billing on your phone.
@@ -131,7 +131,7 @@ export default async function Footer() {
               href={siteConfig.appDownloadUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-3 rounded-lg bg-primary px-6 py-3.5 text-lg font-semibold text-white transition hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30"
+              className="downloadapp mt-6 inline-flex items-center gap-3 rounded-lg bg-primary px-6 py-3.5 text-lg font-semibold text-white transition hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30"
             >
               <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v12m0 0l-5-5m5 5l5-5" className="motion-safe:animate-arrow-drop" />
@@ -145,7 +145,15 @@ export default async function Footer() {
         {/* Bottom bar */}
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 text-sm font-medium text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {siteConfig.name}™. A product of <span className="whitespace-nowrap">{siteConfig.company}</span>
+            © {year} {siteConfig.name}™. A product of{" "}
+            <a
+              href={siteConfig.companyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whitespace-nowrap transition-colors hover:text-primary"
+            >
+              {siteConfig.company}
+            </a>
           </p>
           <ul className="flex items-center gap-2">
             {socialLinks.map((social, i) => (

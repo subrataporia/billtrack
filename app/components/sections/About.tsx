@@ -296,7 +296,7 @@ export default function About() {
                   </svg>
                 }
               >
-                Pick the customer and items — {siteConfig.name} adds GST and the final total for you.he total for you.
+                Pick the customer and items — {siteConfig.name} adds GST and the final total for you.
               </CardText>
               <div className="mt-12 -mb-6 flex flex-1 items-end sm:-mb-8">
                 <PhoneMock />
@@ -344,7 +344,7 @@ export default function About() {
             href={siteConfig.appDownloadUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 rounded-lg bg-primary px-6 py-3.5 text-lg font-semibold text-white transition hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25"
+            className="downloadapp inline-flex items-center gap-3 rounded-lg bg-primary px-6 py-3.5 text-lg font-semibold text-white transition hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25"
           >
             <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v12m0 0l-5-5m5 5l5-5" className="motion-safe:animate-arrow-drop" />

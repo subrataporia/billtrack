@@ -45,7 +45,7 @@ const calcKeys: [number, number, number][] = [
 const features: { title: string; description: string; icon: ReactNode }[] = [
   {
     title: "GST & Non-GST Billing",
-    description: "Clean, customised bills ready for every daily sale.",
+    description: "Clean, customised bills ready for every day sale.",
     icon: (
       <svg {...iconProps}>
         <path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z" />
@@ -57,7 +57,7 @@ const features: { title: string; description: string; icon: ReactNode }[] = [
   },
   {
     title: "Invoice Management",
-    description: "Share bills using online GST invoice billing software.",
+    description: "Share bills using online GST invoice billing app.",
     icon: (
       <svg {...iconProps}>
         <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
@@ -168,7 +168,7 @@ export default function Features() {
             href={siteConfig.appDownloadUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 rounded-lg bg-primary px-6 py-3.5 text-lg font-semibold text-white transition hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25"
+            className="downloadapp inline-flex items-center gap-3 rounded-lg bg-primary px-6 py-3.5 text-lg font-semibold text-white transition hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25"
           >
             <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v12m0 0l-5-5m5 5l5-5" className="motion-safe:animate-arrow-drop" />
