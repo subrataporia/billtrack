@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.title,
-    template: `%s - ${siteConfig.name}`, // e.g. "Pricing - Bill-Track"
+    template: `%s - ${siteConfig.name}`, // e.g. "Pricing - BillTrack"
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
@@ -59,6 +59,9 @@ export const metadata: Metadata = {
   verification: {
     google: siteConfig.googleVerification,
   },
+  other: {
+    Language: "en",
+  },
 };
 
 // Schema.org structured data (JSON-LD)
@@ -83,10 +86,12 @@ const jsonLd = {
     {
       "@type": "WebSite",
       "@id": `${siteConfig.url}/#website`,
+      url: `${siteConfig.url}/`,
       name: siteConfig.name,
-      url: siteConfig.url,
-      description: siteConfig.description,
+      description:
+        "GST invoice billing app or manual billing? Switch to BillTrack, a GST billing app for small business, for instant e-invoicing, inventory and GST reports",
       publisher: { "@id": `${siteConfig.url}/#organization` },
+      inLanguage: "en-IN",
     },
     {
       "@type": "SoftwareApplication",

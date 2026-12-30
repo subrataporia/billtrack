@@ -6,6 +6,7 @@ import { sectionLinks } from "@/app/lib/sections";
 import SectionLink from "@/app/components/ui/SectionLink";
 import LegalLinks from "@/app/components/ui/LegalLinks";
 
+
 /*
  * Site footer: logo + short description + support email, two link columns
  * (home sections; legal documents in a modal),

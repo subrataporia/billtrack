@@ -5,8 +5,8 @@ import { siteConfig } from "./lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: siteConfig.url,
-      changeFrequency: "weekly",
+      url: `${siteConfig.url}/`,
+      lastModified: "2026-12-30T06:18:40+00:00", // update when the page content changes
       priority: 1,
     },
   ];
