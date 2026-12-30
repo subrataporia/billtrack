@@ -47,7 +47,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Download App"
-            className="group/cta relative inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-3 font-semibold text-white shadow-lg shadow-primary/30 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/40 sm:px-5"
+            className="downloadapp group/cta relative inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-3 font-semibold text-white shadow-lg shadow-primary/30 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/40 sm:px-5"
           >
             <span
               aria-hidden="true"

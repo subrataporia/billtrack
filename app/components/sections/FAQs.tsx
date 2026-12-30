@@ -25,10 +25,6 @@ const faqs = [
     answer: "Yes. Connect a compatible POS printer to print receipts with UPI QR.",
   },
   {
-    question: `Does BillTrack run without internet?`,
-    answer: `Yes. Create bills offline in this mobile billing app and sync online.`,
-  },
-  {
     question: "Is my shop data safe?",
     answer: "Yes. All your shop bills stay safely encrypted and backed up online.",
   },

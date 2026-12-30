@@ -1,7 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { siteConfig } from "@/app/lib/site";
 import Reveal from "@/app/components/ui/Reveal";
-import AutoplayVideo from "@/app/components/ui/AutoplayVideo";
 import Highlight from "@/app/components/ui/Highlight";
 
 /*
@@ -10,16 +9,7 @@ import Highlight from "@/app/components/ui/Highlight";
  * scrolled into view (<Reveal>), then its illustration animates with the
  * `in-view:` variant. Keyframes live in globals.css ("Why choose us" block)
  * and are switched off for users who prefer reduced motion.
- *
- * The "Print bill" card autoplays a muted, looping video (<AutoplayVideo>) that
- * fills the card. Until a file exists at the path below, the card shows its
- * animated mock instead.
  */
-
-const videos = {
-  // TODO: add this file (short, muted, ~1-3 MB, portrait or square)
-  print: "/videos/print-bill.mp4",
-};
 
 const delay = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
 
@@ -672,14 +662,12 @@ export default function WhyChooseUs() {
       <ProductsArt />
     </article>,
 
-    /* 5. Print bill (video) */
+    /* 5. Print bill */
     <article key="print" className={cardClass}>
-      <AutoplayVideo
-        src={videos.print}
-        label="Printing a bill at the shop counter"
-        fallback={<PrintArt />}
-        className="flex flex-1 flex-col overflow-hidden"
-      />
+      {/* The art fills the card, so the title is for screen readers only */}
+      <h3 className="sr-only">Print Bill</h3>
+      <p className="sr-only">Print the bill at the shop counter.</p>
+      <PrintArt />
     </article>,
 
     /* 6. Data protected */
